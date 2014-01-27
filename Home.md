@@ -75,3 +75,53 @@ Page_Controller:
 6. In your theme, use $requireCDN(themes/asset/path.css) instead of <% require(themes/asset/path.css) %>
 
 7. To set all your uploads to be stored in a CDN, go to the folder in Files & Images, edit the folder, and choose which store to put content into. Subsequent file additions will be sync'd to the remote store. 
+
+Note that when setting up the ContentService::stores property, you can assign an arbitrary name for the stores. For example, if you wanted different content stored in different buckets, you'd set up different reader/writers for the separate buckets
+
+
+```yml
+---
+Name: localsettings
+After: contentservices,s3services
+---
+Injector:
+  S3Service:
+    constructor:
+      - YOUR_KEY
+      - YOUR_SECRET
+  S3ContentReader:
+    type: prototype
+    properties:
+      s3Service: %$S3Service
+      bucket: YOUR_BUCKET_NAME
+# Optional: if you're using cloudfront, use that domain here. 
+#      baseUrl: http://mycdn.topleveldomain.com
+  S3ContentWriter:
+    type: prototype
+    properties:
+      s3Service: %$S3Service
+      bucket: YOUR_BUCKET_NAME
+  S3OtherBucketReader:
+    class: S3ContentReader
+    type: prototype
+    properties:
+      s3Service: %$S3Service
+      bucket: OTHER_BUCKET_NAME
+# Optional: if you're using cloudfront, use that domain here. 
+#      baseUrl: http://mycdn.topleveldomain.com
+  S3OtherBucketWriter:
+    class: S3ContentWriter
+    type: prototype
+    properties:
+      s3Service: %$S3Service
+      bucket: OTHER_BUCKET_NAME
+  ContentService:
+    properties:
+      stores:
+        S3DevBucket:
+          ContentReader: S3ContentReader
+          ContentWriter: S3ContentWriter
+        S3OtherBucket:
+          ContentReader: S3OtherBucketReader
+          ContentWriter: S3OtherBucketWriter
+```
