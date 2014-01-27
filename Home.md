@@ -107,8 +107,6 @@ Injector:
     properties:
       s3Service: %$S3Service
       bucket: OTHER_BUCKET_NAME
-# Optional: if you're using cloudfront, use that domain here. 
-#      baseUrl: http://mycdn.topleveldomain.com
   S3OtherBucketWriter:
     class: S3ContentWriter
     type: prototype
