@@ -4,6 +4,8 @@
 
 1. Set up your composer.json with the following requirements
 
+```json
+
     "require": {
         "php": ">=5.3.2",
         "silverstripe/cms": "3.1.2",
@@ -14,6 +16,7 @@
         "silverstripe/versionedfiles": "dev-master"
     },
 
+```
 
 2. Apply the [patch](https://gist.github.com/nyeholt/8642905/raw/e0e26b736148b9d3460989dbec98e4d6e3bd890f/framework-p1.patch) from within the framework directory - `patch -p1 < framework-p1.patch`
 
