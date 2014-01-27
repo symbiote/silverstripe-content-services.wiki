@@ -36,14 +36,14 @@ Injector:
     type: prototype
     properties:
       s3Service: %$S3Service
-      bucket: ssdevbucket
+      bucket: YOUR_BUCKET_NAME
 # Optional: if you're using cloudfront, use that domain here. 
 #      baseUrl: http://mycdn.topleveldomain.com
   S3ContentWriter:
     type: prototype
     properties:
       s3Service: %$S3Service
-      bucket: ssdevbucket
+      bucket: YOUR_BUCKET_NAME
   ContentService:
     properties:
       stores:
@@ -66,3 +66,12 @@ Page_Controller:
     - CdnControllerExtension
 
 ```
+
+
+4. dev/build
+
+5. Go into admin/themecdn, create a "Theme Cdn" object, and choose the store to put things into. Save, and trigger a sync
+
+6. In your theme, use $requireCDN(themes/asset/path.css) instead of <% require(themes/asset/path.css) %>
+
+7. To set all your uploads to be stored in a CDN, go to the folder in Files & Images, edit the folder, and choose which store to put content into. Subsequent file additions will be sync'd to the remote store. 
