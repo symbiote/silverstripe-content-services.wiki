@@ -2,6 +2,50 @@
 
 ![Overview](https://cloud.githubusercontent.com/assets/161730/5771260/2f29521c-9d8d-11e4-9cf0-49b56970e482.png)
 
+## Example usage
+
+
+```php
+
+// passed in via config/form or something
+$remoteItemId = 'RemoteStore:||known/path.jpg';
+
+$remoteReader = $contentService->getReader($remoteItemId);
+
+$file = File::get()->byID(2);
+$file->getWriter()->write($remoteReader);
+
+```
+
+But it's not just paths, the same API should hold for raw content
+
+```php
+
+$file = File::get()->byID(2);
+$file->getWriter()->write(new RawContentReader("some kind of string here"));
+$file->getWriter()->write(new StreamContentReader(fopen('http://hax.ru/totally_legit.php')));
+
+```
+
+Directories
+
+```php
+
+// the remote folder ID is a known structure in the remote store, passed in via config/form or something
+$remoteFolderId = 'RemoteStore:||known/path';
+
+$remoteFolder = $contentService->getReader($remoteFolderId);
+foreach ($remoteFolder->getList() as $remoteReader) {
+	$file = File::create();
+	$file->Title = basename($remoteReader->getId());
+	$file->getWriter()->write($remoteReader);
+	$file->write();
+}
+
+```
+
+## Interfaces
+
 The primary interfaces involved are described below. In the actual implementation at the moment, ContentService is a concrete class, and ContentReader and ContentWriter are abstract classes (they provide some built in functionality that's useful). 
 
 ContentService is the main gateway for interacting with the underlying content stores. Generally, pass in a content identifier `Label:||uniqueId/name.jpg` and receive back a reader or writer for interacting with that content. 
