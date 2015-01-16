@@ -1,3 +1,5 @@
+[Architecture overview](architecture)
+
 ## Getting Started
 
 (Assuming you're wanting to make use of the s3cdn)
